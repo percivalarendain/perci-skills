@@ -142,7 +142,7 @@ Ask for the skill by name when you want to make its use explicit. The skill give
 - **Add a secure payment operation:** “Use the `laravel-backend` skill to add a payment capture flow. Review authorization, transaction boundaries, provider idempotency, webhook verification, and rate limiting before changing code.”
 - **Implement a migration:** “Use the `laravel-backend` skill to add a nullable indexed `department_id` with a foreign key. Follow existing naming conventions and check rollback behavior.”
 - **Apply rate limiting:** “Use the `laravel-backend` skill to rate-limit the public search endpoint. Use Laravel's native limiter, a configurable policy, and tests for enforcement and reset behavior.”
-- **Write automated tests:** “Use the `laravel-backend` skill to add focused feature tests for this endpoint, including validation, authorization, and successful behavior.”
+- **Write automated tests:** “Use the `laravel-backend` skill to cover this endpoint's validation, authorization, and successful behavior. Update its existing controller test file and add only missing scenarios.”
 - **Review existing code:** “Use the `laravel-backend` skill to review this Laravel change for regressions in validation, authorization, data integrity, security, and tests. Report findings before editing.”
 
 The agent may select relevant references from the skill, or you can name one directly, such as “also read the rate-limiting reference.”
@@ -212,7 +212,7 @@ The [Laravel Backend skill](skills/laravel-backend/SKILL.md) organizes its guida
 | Jobs and Queues | Queue slow or independently retryable work when useful, define retry behavior, and make job effects safe to repeat. | [Jobs and queues](skills/laravel-backend/references/jobs-queues.md) |
 | Caching | Add caching only when it provides measurable value; use Laravel Cache and keep the database as the source of truth. | [Caching](skills/laravel-backend/references/caching.md) |
 | Logging and Monitoring | Record useful operational and security context without leaking secrets or logging every routine success. | [Logging](skills/laravel-backend/references/logging.md), [exceptions](skills/laravel-backend/references/exceptions.md) |
-| Testing | Add deterministic tests for public behavior and durable state, using the project's test framework and installed Laravel version. | [Testing](skills/laravel-backend/references/testing.md) |
+| Testing | Keep deterministic tests in persistent owning files (one per Action, one per controller, one per critical journey), update them as behavior changes instead of adding per-task files, and verify by impact: focused tests first, broader runs when risk warrants. Use the project's test framework and installed Laravel version. | [Testing](skills/laravel-backend/references/testing.md) |
 
 ## 11. Repository Structure
 
