@@ -214,7 +214,7 @@ final class DepartmentFactory extends Factory
 
 ## Representative Pest HTTP feature tests
 
-These cover the HTTP boundary. Test meaningful Action behavior directly in its dedicated Action test file as described in the [testing reference](../references/testing.md).
+These belong in the controller's persistent test file, `tests/Feature/Departments/DepartmentControllerTest.php`, and cover only the HTTP boundary. Business behavior, including persistence, is tested in each Action's owning test file as described in the [testing reference](../references/testing.md).
 
 ```php
 it('creates a department', function () {
@@ -227,7 +227,6 @@ it('creates a department', function () {
     ]);
 
     $response->assertCreated()->assertJsonPath('data.code', 'ENG');
-    $this->assertDatabaseHas('departments', ['code' => 'ENG', 'name' => 'Engineering']);
 });
 
 it('rejects a duplicate code', function () {
@@ -251,4 +250,4 @@ it('forbids a user without the permission', function () {
 });
 ```
 
-Add update/delete and not-found tests when those paths are part of the task. Use the project's actual API Resource shape, auth guard, permission setup, and Pest/Laravel version APIs.
+Add update, delete, and not-found scenarios to this same file when those paths are part of the task. Use the project's actual API Resource shape, auth guard, permission setup, and Pest/Laravel version APIs.

@@ -41,10 +41,10 @@ Do not load unrelated references merely because they exist.
 
 ## Verification
 
-For behavior changes:
+For behavior changes, follow the impact-based verification workflow in the `laravel-backend` skill's testing reference (`references/testing.md`):
 
-1. Add or update appropriate tests.
-2. Run focused tests first.
+1. Update the tests that own the affected behavior; add tests only for meaningful uncovered behavior.
+2. Run focused tests first; expand verification only as the change's impact and risk warrant.
 3. Run the project's formatter.
 4. Run relevant static-analysis or quality tools already available in the project.
 5. Report failures clearly rather than bypassing them.
